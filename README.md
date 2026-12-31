@@ -91,7 +91,8 @@ El 30 de diciembre de 2026, con Gemini 3.8 Flash leyendo el código sin ejecutar
 - **Con programas que la skill nunca había visto** (dos páginas de unas 800 líneas): el juicio rápido encontró la falla que conocíamos en una, igual que el pedido normal. En la otra, que ya había resistido nuestros ataques, el pedido normal acusó 5 fallas, con 1 o 2 «altas». El juicio a fondo acusó 4 y su defensa descartó 2; quedaron una media y una baja. Eso último es **un solo intento**.
 - El filtro de Gemini rechazó varios pedidos, uno de ellos sobre la página de la tabla. No los contamos.
 - Los ataques del acta de ejemplo sí se ejecutaron, y dos fallas se arreglaron y se volvieron a atacar.
-- **No está probado:** el juicio completo dentro de Claude Code, ni el juicio a fondo en un proyecto grande. A fondo, Gemini solo terminó 2 de 11 intentos: bloqueó casi todos los demás.
+- **El juicio rápido completo, dentro de Claude Code** (un solo intento, con la página de 248 líneas y sin mostrarle el acta): tardó 6 minutos y medio, atacó una copia y cubrió las 11 fallas que conocíamos, agrupadas en 9 casos. Halló además otra forma de tumbar la página. Puso D y no F, porque calificó de «alta» la clave de fábrica; después de eso aclaramos la regla y no la hemos vuelto a medir. La nota puede cambiar de un juicio a otro.
+- **No está probado:** el juicio a fondo en un proyecto grande. A fondo, Gemini solo terminó 2 de 11 intentos: bloqueó casi todos los demás.
 
 ## Límites
 

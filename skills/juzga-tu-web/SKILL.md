@@ -90,7 +90,7 @@ Con una dirección publicada, y después de confirmar que es suya, ejecuta `node
 | `media` | Necesita una condición más, o el daño es limitado |
 | `baja` | Ayuda a otro ataque, pero sola hace poco |
 
-Juzga la gravedad por lo que se logra en **este** sitio, no por el nombre de la falla. Una falla repetida por la misma causa en varias rutas es un solo caso con todos los lugares.
+Juzga la gravedad por lo que se logra en **este** sitio, no por el nombre de la falla. Compara cada caso con la tabla antes de poner la letra: una clave de fábrica o fácil de adivinar que abre el panel es `critica`, porque cualquiera entra como administrador. Una falla repetida por la misma causa en varias rutas es un solo caso con todos los lugares; dos fallas que se arreglan distinto son dos casos.
 
 ## 6. El acta
 
