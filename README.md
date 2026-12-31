@@ -37,8 +37,10 @@ Necesitas [Claude Code](https://claude.com/claude-code), [Git](https://git-scm.c
 Lo más corto, en cualquier sistema:
 
 ```
-npx skills add Bitabitseguro/juzga-tu-web
+npx skills add Bitabitseguro/juzga-tu-web -g -a claude-code
 ```
+
+En Windows, escríbelo en **Símbolo del sistema**: PowerShell suele bloquear `npx` con el aviso «la ejecución de scripts está deshabilitada». El `-g` la deja lista para todos tus proyectos; sin él, queda solo en la carpeta donde estés. Si dice «Git was not found», falta instalar Git.
 
 Ese instalador es de [skills.sh](https://www.skills.sh/docs) y cuenta las instalaciones de forma anónima. Si prefieres copiarla a mano, en Windows (PowerShell):
 
