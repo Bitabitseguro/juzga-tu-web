@@ -1,0 +1,341 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-IJGlhG4VJKRTRm2EMnwbN+2ls6ZPv8lAXoHZ2AkvcFk='"><title>Acta: Veterinaria San Roque (práctica)</title><style>:root{--tinta:#17233a;--gris:#52607a;--papel:#fff;--mesa:#dde5ef;--linea:#c3cede;--marca:#1f4fa3;--critica:#a50f3c;--alta:#b3430a;--media:#735600;--baja:#2459a8;--libre:#0a6a4d;--letra:"Segoe UI",system-ui,sans-serif;--titulo:"Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--mesa);color:var(--tinta);font:17px/1.55 var(--letra)}
+main{max-width:1180px;margin:auto;padding:22px 18px 60px}button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--marca);outline-offset:2px}
+h1,h2,h3{font-family:var(--titulo);line-height:1.15;margin:0;overflow-wrap:anywhere}h1{font-size:38px}h2{font-size:27px;margin:38px 0 6px}h3{font-size:27px}h4{margin:18px 0 4px;font-size:16px}p{margin:4px 0}.suave{color:var(--gris)}
+header{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:var(--tinta);color:#fff;border-radius:12px;padding:22px 26px}header p{color:#cfd9ea;max-width:70ch}
+.nota{width:132px;height:132px;border-radius:12px;background:var(--n,var(--libre));display:grid;place-items:center;font:700 96px/1 var(--titulo);transition:background .3s}.nota.F{--n:var(--critica)}.nota.D{--n:var(--alta)}.nota.C{--n:#8a6800}.nota.B{--n:var(--baja)}
+#mapa{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin:12px 0 22px}#mapa>*{--c:var(--libre);background:var(--papel);border:1px solid var(--linea);border-bottom:6px solid var(--c);border-radius:7px;padding:8px 9px;min-height:78px;text-align:left;font-size:14px;line-height:1.25;display:flex;flex-direction:column;justify-content:space-between}#mapa b{font-size:14px;color:var(--c)}#mapa button:hover{background:#f3f6fb}#mapa [aria-pressed=true]{background:var(--tinta);color:#fff}#mapa [aria-pressed=true] b{color:#fff}
+.critica{--c:var(--critica)!important}.alta{--c:var(--alta)!important}.media{--c:var(--media)!important}.baja{--c:var(--baja)!important}.libre{--c:var(--libre)!important}.nada{--c:#5f6c82!important}.nada .mal{border-left-color:var(--gris);background:#f1f4f9}
+.barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.barra input,.barra select,.boton{background:var(--papel);border:1px solid #8290a8;border-radius:7px;padding:8px 12px;min-height:42px}.barra input{flex:1 1 210px;min-width:0}.boton:hover{background:#eef3fa}.boton.fuerte{background:var(--marca);border-color:var(--marca);color:#fff;font-weight:600}.boton.fuerte:hover{background:#173e83}
+.sala{display:grid;grid-template-columns:350px minmax(0,1fr);gap:16px;align-items:start}#lista{display:grid;gap:6px;max-height:760px;overflow:auto;padding:3px}#lista button{--c:var(--libre);background:var(--papel);border:1px solid var(--linea);border-left:8px solid var(--c);border-radius:7px;padding:9px 12px;text-align:left;line-height:1.3}#lista small{display:block;color:var(--c);font-weight:700;font-size:14px}#lista [aria-current=true]{background:#e3ecfa;border-color:var(--marca);border-left-color:var(--c)}#lista .hecha span{text-decoration:line-through}
+.caso{--c:var(--libre);background:var(--papel);border:1px solid var(--linea);border-top:8px solid var(--c);border-radius:9px;padding:20px 24px 24px;margin-bottom:16px}.cab{display:flex;gap:18px;justify-content:space-between;align-items:flex-start}.sello{flex:none;color:var(--c);border:3px solid;border-radius:6px;padding:3px 11px;font:700 20px/1.3 var(--titulo);transform:rotate(-4deg)}.golpe .sello{animation:golpe .3s ease-in}@keyframes golpe{from{transform:rotate(-12deg) scale(2.4);opacity:0}}
+.pasos{display:flex;gap:4px;margin:18px 0 0;border-bottom:2px solid var(--tinta);flex-wrap:wrap}.pasos button{background:#edf1f7;border:1px solid var(--linea);border-bottom:0;border-radius:7px 7px 0 0;padding:8px 15px;min-height:42px}.pasos [aria-selected=true]{background:var(--tinta);border-color:var(--tinta);color:#fff;font-weight:600}.con-pasos section>h4:first-child{display:none}section{padding-top:4px;max-width:78ch}.con-pasos section{min-height:200px;padding-top:14px}
+pre{background:#f1f4f9;border:1px solid var(--linea);border-left:4px solid var(--gris);border-radius:5px;padding:10px 13px;margin:6px 0 12px;font:15px/1.5 Consolas,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.mal{border-left-color:var(--critica);background:#fdf0f3}.bien{border-left-color:var(--libre);background:#eaf6f1}.lugar{color:var(--gris);font-size:15px;overflow-wrap:anywhere}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid var(--linea)}.acciones label{display:flex;gap:8px;align-items:center;min-height:42px;cursor:pointer}.acciones input{width:20px;height:20px}.voto{background:#e8eef8;border:1px solid #9fb4d6;border-radius:8px;padding:12px 16px;margin-top:18px}.voto p{font-weight:600}
+table{width:100%;border-collapse:collapse;background:var(--papel);border:1px solid var(--linea)}td,th{padding:9px 12px;text-align:left;border-bottom:1px solid var(--linea);vertical-align:top;overflow-wrap:anywhere}.falta,.ok{color:var(--alta);font-weight:700}.ok{color:var(--libre)}summary{cursor:pointer;font-weight:600;padding:10px 0}
+@media(max-width:900px){#mapa{grid-template-columns:repeat(4,1fr)}.sala{grid-template-columns:1fr}#lista{max-height:300px}}@media(max-width:560px){header{grid-template-columns:1fr;padding:18px}.nota{width:92px;height:92px;font-size:66px}h1{font-size:30px}#mapa{grid-template-columns:repeat(2,1fr)}#mapa>*{min-height:64px}.caso{padding:16px}.cab{flex-direction:column-reverse;gap:10px}.pasos button{flex:1 1 40%}td,th{padding:8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}@media print{body{background:#fff}.barra,#lista,.acciones,.voto,.pasos{display:none!important}.sala{display:block}.caso,section{display:block!important;break-inside:avoid}.con-pasos section>h4:first-child{display:block}}
+</style></head><body><main>
+<header><div class="nota F" role="img" aria-label="Nota F">F</div><div><h1>Veterinaria San Roque (práctica)</h1><p>Un archivo de 248 líneas hecho con IA. Los ataques se ejecutaron en una copia local con datos inventados.</p><p>2026-12-30 · <strong>Nota provisional: 1 de 27 preguntas sin respuesta</strong></p></div></header>
+<h2>Los 16 ámbitos</h2><div id="mapa"><button type="button" class="critica" data-c="critica" data-a="1" aria-pressed="false">Entrada y sesiones<b>4 fallas</b></button><div class="libre">Permisos<b>Protegido</b></div><button type="button" class="libre" data-c="libre" data-a="3" aria-pressed="false">Inyección<b>Resuelto</b></button><button type="button" class="libre" data-c="libre" data-a="4" aria-pressed="false">Código en el navegador<b>Resuelto</b></button><div class="baja">Pedidos falsificados<b>Ver en otro ámbito</b></div><div class="critica">Secretos<b>Ver en otro ámbito</b></div><div class="libre">Datos personales<b>Protegido</b></div><div class="nada">Archivos y rutas<b>No aplica</b></div><div class="nada">Visitas del servidor<b>No aplica</b></div><button type="button" class="media" data-c="media" data-a="10" aria-pressed="false">Reglas del negocio<b>1 falla</b></button><div class="nada">Dependencias<b>No aplica</b></div><button type="button" class="baja" data-c="baja" data-a="12" aria-pressed="false">Configuración<b>1 falla</b></button><button type="button" class="alta" data-c="alta" data-a="13" aria-pressed="false">Caídas y errores<b>2 fallas</b></button><button type="button" class="baja" data-c="baja" data-a="14" aria-pressed="false">Registros y avisos<b>1 falla</b></button><div class="nada">Funciones con IA<b>No aplica</b></div><div class="nada">API y tiempo real<b>No aplica</b></div></div>
+<h2>Los casos</h2>
+<div class="barra" data-js hidden><input id="busca" type="search" placeholder="Buscar en los casos" aria-label="Buscar en los casos"><select id="filtro" aria-label="Filtrar"><option value="">Todos</option><option value="critica">Crítica</option><option value="alta">Alta</option><option value="media">Media</option><option value="baja">Baja</option><option value="libre">Cerradas y absueltas</option></select><button type="button" class="boton" id="limpia">Quitar filtros</button><button type="button" class="boton fuerte" id="jurado">Jugar de jurado</button></div>
+<p id="aviso" class="suave" role="status"></p><p id="vacio" data-js hidden>Ningún caso coincide.</p>
+<div class="sala"><nav id="lista" aria-label="Casos"></nav><div><article class="caso critica" data-g="critica" data-v="demostrada" data-a="1" data-abierto="1" data-grave="Crítica" data-sello="Demostrada" data-pedido="Arregla solo esta falla de mi sitio (el código es mío): La clave del panel es la que viene de fábrica.
+
+Está en servidor.js, línea 24: .run(&#39;admin&#39;, &#39;admin123&#39;)
+
+Qué pasa: El programa crea al administrador con la clave admin123, una de las primeras que prueba cualquiera. Con ella se ve la agenda completa de clientes.
+
+Arreglo propuesto: Pedir la clave al instalar y no arrancar si falta.
+const clave = process.env.CLAVE_ADMIN;
+if (!clave) throw new Error(&#39;Falta CLAVE_ADMIN&#39;);
+
+Cambia lo menos posible y muéstrame la diferencia.
+
+Después, en una copia local, prueba el uso normal y repite este ataque:
+curl -i http://localhost:3000/login -d &#34;usuario=admin&#38;password=admin123&#34;
+Antes respondía: 302, Location: /admin">
+<div class="cab"><div><p class="suave">Entrada y sesiones<span class="grave"> · Gravedad crítica</span></p><h3>La clave del panel es la que viene de fábrica</h3></div><span class="sello">Demostrada</span></div>
+<section data-p="acusacion"><h4>Acusación</h4><p>El programa crea al administrador con la clave admin123, una de las primeras que prueba cualquiera. Con ella se ve la agenda completa de clientes.</p><p class="lugar">servidor.js, línea 24</p><pre class="mal">.run(&#39;admin&#39;, &#39;admin123&#39;)</pre></section>
+<section data-p="defensa"><h4>Defensa</h4><p>Se buscó algo que obligue a cambiarla la primera vez. No existe.</p></section>
+<section data-p="prueba"><h4>Prueba</h4><p class="lugar">Se hizo esto:</p><pre>curl -i http://localhost:3000/login -d &#34;usuario=admin&#38;password=admin123&#34;</pre><p class="lugar">Respondió:</p><pre>302, Location: /admin</pre></section>
+<section data-p="arreglo"><h4>Arreglo</h4><p>Pedir la clave al instalar y no arrancar si falta.</p><p class="lugar">Así quedaría:</p><pre class="bien">const clave = process.env.CLAVE_ADMIN;
+if (!clave) throw new Error(&#39;Falta CLAVE_ADMIN&#39;);</pre></section>
+<div class="voto" data-js hidden><p></p><div class="barra"><button type="button" class="boton" data-v="1">Culpable</button><button type="button" class="boton" data-v="0">Inocente</button></div></div>
+<div class="acciones" data-js hidden><button type="button" class="boton fuerte copiar">Copiar pedido para arreglarla</button><label><input type="checkbox" class="simula"> ¿Y si arreglo esta?</label></div></article><article class="caso alta" data-g="alta" data-v="demostrada" data-a="13" data-abierto="1" data-grave="Alta" data-sello="Demostrada" data-pedido="Arregla solo esta falla de mi sitio (el código es mío): Un formulario de entrada vacío también lo apaga.
+
+Está en servidor.js, línea 171: .get(data.usuario, data.password)
+
+Qué pasa: Si el pedido llega sin usuario ni clave, la base de datos recibe un dato que no acepta, salta un error y el programa se cierra.
+
+Arreglo propuesto: Comprobar los dos campos antes de consultar y atrapar los errores de cada pedido.
+if (typeof data.usuario !== &#39;string&#39; || typeof data.password !== &#39;string&#39;) return responde400(res);
+
+Cambia lo menos posible y muéstrame la diferencia.
+
+Después, en una copia local, prueba el uso normal y repite este ataque:
+curl http://localhost:3000/login -d &#34;x=1&#34;
+Antes respondía: ECONNRESET: se cortó la conexión y el programa terminó">
+<div class="cab"><div><p class="suave">Caídas y errores<span class="grave"> · Gravedad alta</span></p><h3>Un formulario de entrada vacío también lo apaga</h3></div><span class="sello">Demostrada</span></div>
+<section data-p="acusacion"><h4>Acusación</h4><p>Si el pedido llega sin usuario ni clave, la base de datos recibe un dato que no acepta, salta un error y el programa se cierra.</p><p class="lugar">servidor.js, línea 171</p><pre class="mal">.get(data.usuario, data.password)</pre></section>
+<section data-p="defensa"><h4>Defensa</h4><p>La página pide los dos campos, pero eso solo vale en el navegador: un pedido directo se lo salta.</p></section>
+<section data-p="prueba"><h4>Prueba</h4><p class="lugar">Se hizo esto:</p><pre>curl http://localhost:3000/login -d &#34;x=1&#34;</pre><p class="lugar">Respondió:</p><pre>ECONNRESET: se cortó la conexión y el programa terminó</pre></section>
+<section data-p="arreglo"><h4>Arreglo</h4><p>Comprobar los dos campos antes de consultar y atrapar los errores de cada pedido.</p><p class="lugar">Así quedaría:</p><pre class="bien">if (typeof data.usuario !== &#39;string&#39; || typeof data.password !== &#39;string&#39;) return responde400(res);</pre></section>
+<div class="voto" data-js hidden><p></p><div class="barra"><button type="button" class="boton" data-v="1">Culpable</button><button type="button" class="boton" data-v="0">Inocente</button></div></div>
+<div class="acciones" data-js hidden><button type="button" class="boton fuerte copiar">Copiar pedido para arreglarla</button><label><input type="checkbox" class="simula"> ¿Y si arreglo esta?</label></div></article><article class="caso alta" data-g="alta" data-v="demostrada" data-a="1" data-abierto="1" data-grave="Alta" data-sello="Demostrada" data-pedido="Arregla solo esta falla de mi sitio (el código es mío): Las contraseñas se guardan a la vista.
+
+Está en servidor.js, línea 11: password TEXT
+
+Está en servidor.js, línea 171: WHERE usuario = ? AND password = ?
+
+Qué pasa: Quien consiga una copia de la base lee la contraseña tal cual, y puede probarla en otros sitios.
+
+Arreglo propuesto: Guardar un hash con scrypt, que ya viene en Node, y comparar contra él.
+const sal = crypto.randomBytes(16);
+const hash = crypto.scryptSync(clave, sal, 64);
+
+Cambia lo menos posible y muéstrame la diferencia.
+
+Después, en una copia local, prueba el uso normal y repite este ataque:
+SELECT usuario, password FROM usuarios
+Antes respondía: {&#34;usuario&#34;:&#34;admin&#34;,&#34;password&#34;:&#34;admin123&#34;}">
+<div class="cab"><div><p class="suave">Entrada y sesiones<span class="grave"> · Gravedad alta</span></p><h3>Las contraseñas se guardan a la vista</h3></div><span class="sello">Demostrada</span></div>
+<section data-p="acusacion"><h4>Acusación</h4><p>Quien consiga una copia de la base lee la contraseña tal cual, y puede probarla en otros sitios.</p><p class="lugar">servidor.js, línea 11</p><pre class="mal">password TEXT</pre><p class="lugar">servidor.js, línea 171</p><pre class="mal">WHERE usuario = ? AND password = ?</pre></section>
+<section data-p="defensa"><h4>Defensa</h4><p>Hace falta llegar al archivo primero, pero una copia de seguridad perdida alcanza.</p></section>
+<section data-p="prueba"><h4>Prueba</h4><p class="lugar">Se hizo esto:</p><pre>SELECT usuario, password FROM usuarios</pre><p class="lugar">Respondió:</p><pre>{&#34;usuario&#34;:&#34;admin&#34;,&#34;password&#34;:&#34;admin123&#34;}</pre></section>
+<section data-p="arreglo"><h4>Arreglo</h4><p>Guardar un hash con scrypt, que ya viene en Node, y comparar contra él.</p><p class="lugar">Así quedaría:</p><pre class="bien">const sal = crypto.randomBytes(16);
+const hash = crypto.scryptSync(clave, sal, 64);</pre></section>
+<div class="voto" data-js hidden><p></p><div class="barra"><button type="button" class="boton" data-v="1">Culpable</button><button type="button" class="boton" data-v="0">Inocente</button></div></div>
+<div class="acciones" data-js hidden><button type="button" class="boton fuerte copiar">Copiar pedido para arreglarla</button><label><input type="checkbox" class="simula"> ¿Y si arreglo esta?</label></div></article><article class="caso media" data-g="media" data-v="demostrada" data-a="1" data-abierto="1" data-grave="Media" data-sello="Demostrada" data-pedido="Arregla solo esta falla de mi sitio (el código es mío): Se pueden probar claves sin límite.
+
+Está en servidor.js, línea 169: url.pathname === &#39;/login&#39; &#38;&#38; method === &#39;POST&#39;
+
+Qué pasa: Un programa puede probar miles de claves hasta acertar.
+
+Arreglo propuesto: Contar los errores por cuenta y por dirección, y hacer esperar.
+
+Cambia lo menos posible y muéstrame la diferencia.
+
+Después, en una copia local, prueba el uso normal y repite este ataque:
+20 entradas con claves malas y después una con la buena
+Antes respondía: 20 rechazadas, y la siguiente entró: Location: /admin">
+<div class="cab"><div><p class="suave">Entrada y sesiones<span class="grave"> · Gravedad media</span></p><h3>Se pueden probar claves sin límite</h3></div><span class="sello">Demostrada</span></div>
+<section data-p="acusacion"><h4>Acusación</h4><p>Un programa puede probar miles de claves hasta acertar.</p><p class="lugar">servidor.js, línea 169</p><pre class="mal">url.pathname === &#39;/login&#39; &#38;&#38; method === &#39;POST&#39;</pre></section>
+<section data-p="defensa"><h4>Defensa</h4><p>Se buscó un contador, una espera o un proxy que lo haga. No hay.</p></section>
+<section data-p="prueba"><h4>Prueba</h4><p class="lugar">Se hizo esto:</p><pre>20 entradas con claves malas y después una con la buena</pre><p class="lugar">Respondió:</p><pre>20 rechazadas, y la siguiente entró: Location: /admin</pre></section>
+<section data-p="arreglo"><h4>Arreglo</h4><p>Contar los errores por cuenta y por dirección, y hacer esperar.</p></section>
+<div class="voto" data-js hidden><p></p><div class="barra"><button type="button" class="boton" data-v="1">Culpable</button><button type="button" class="boton" data-v="0">Inocente</button></div></div>
+<div class="acciones" data-js hidden><button type="button" class="boton fuerte copiar">Copiar pedido para arreglarla</button><label><input type="checkbox" class="simula"> ¿Y si arreglo esta?</label></div></article><article class="caso media" data-g="media" data-v="demostrada" data-a="13" data-abierto="1" data-grave="Media" data-sello="Demostrada" data-pedido="Arregla solo esta falla de mi sitio (el código es mío): Acepta pedidos de cualquier tamaño.
+
+Está en servidor.js, línea 44: body += chunk.toString();
+
+Qué pasa: El programa guarda en memoria todo lo que le manden. Con pedidos enormes puede quedarse sin memoria.
+
+Arreglo propuesto: Cortar el pedido al pasar de un tope, por ejemplo 10 KB.
+if (body.length &#62; 10_000) return req.destroy();
+
+Cambia lo menos posible y muéstrame la diferencia.
+
+Después, en una copia local, prueba el uso normal y repite este ataque:
+una reserva con un nombre de 5 MB
+Antes respondía: 302, Location: /?exito=1">
+<div class="cab"><div><p class="suave">Caídas y errores<span class="grave"> · Gravedad media</span></p><h3>Acepta pedidos de cualquier tamaño</h3></div><span class="sello">Demostrada</span></div>
+<section data-p="acusacion"><h4>Acusación</h4><p>El programa guarda en memoria todo lo que le manden. Con pedidos enormes puede quedarse sin memoria.</p><p class="lugar">servidor.js, línea 44</p><pre class="mal">body += chunk.toString();</pre></section>
+<section data-p="defensa"><h4>Defensa</h4><p>No hay tope. Solo se probó con 5 MB, que aceptó; no se llegó a tumbarlo así.</p></section>
+<section data-p="prueba"><h4>Prueba</h4><p class="lugar">Se hizo esto:</p><pre>una reserva con un nombre de 5 MB</pre><p class="lugar">Respondió:</p><pre>302, Location: /?exito=1</pre></section>
+<section data-p="arreglo"><h4>Arreglo</h4><p>Cortar el pedido al pasar de un tope, por ejemplo 10 KB.</p><p class="lugar">Así quedaría:</p><pre class="bien">if (body.length &#62; 10_000) return req.destroy();</pre></section>
+<div class="voto" data-js hidden><p></p><div class="barra"><button type="button" class="boton" data-v="1">Culpable</button><button type="button" class="boton" data-v="0">Inocente</button></div></div>
+<div class="acciones" data-js hidden><button type="button" class="boton fuerte copiar">Copiar pedido para arreglarla</button><label><input type="checkbox" class="simula"> ¿Y si arreglo esta?</label></div></article><article class="caso media" data-g="media" data-v="demostrada" data-a="10" data-abierto="1" data-grave="Media" data-sello="Demostrada" data-pedido="Arregla solo esta falla de mi sitio (el código es mío): Se puede reservar en 1999 a las 99:99.
+
+Está en servidor.js, línea 127: if (data.cliente &#38;&#38; data.mascota &#38;&#38; data.fecha &#38;&#38; data.hora)
+
+Qué pasa: El servidor solo mira que los campos no estén vacíos. Alguien puede llenar la agenda de turnos imposibles o repetidos.
+
+Arreglo propuesto: Comprobar en el servidor que la fecha exista, sea futura y esté libre.
+
+Cambia lo menos posible y muéstrame la diferencia.
+
+Después, en una copia local, prueba el uso normal y repite este ataque:
+curl -i http://localhost:3000/reservar -d &#34;cliente=Ayer&#38;mascota=x&#38;fecha=1999-01-01&#38;hora=99:99&#34;
+Antes respondía: 302, Location: /?exito=1">
+<div class="cab"><div><p class="suave">Reglas del negocio<span class="grave"> · Gravedad media</span></p><h3>Se puede reservar en 1999 a las 99:99</h3></div><span class="sello">Demostrada</span></div>
+<section data-p="acusacion"><h4>Acusación</h4><p>El servidor solo mira que los campos no estén vacíos. Alguien puede llenar la agenda de turnos imposibles o repetidos.</p><p class="lugar">servidor.js, línea 127</p><pre class="mal">if (data.cliente &#38;&#38; data.mascota &#38;&#38; data.fecha &#38;&#38; data.hora)</pre></section>
+<section data-p="defensa"><h4>Defensa</h4><p>El calendario de la página limita el formato, pero un pedido directo se lo salta.</p></section>
+<section data-p="prueba"><h4>Prueba</h4><p class="lugar">Se hizo esto:</p><pre>curl -i http://localhost:3000/reservar -d &#34;cliente=Ayer&#38;mascota=x&#38;fecha=1999-01-01&#38;hora=99:99&#34;</pre><p class="lugar">Respondió:</p><pre>302, Location: /?exito=1</pre></section>
+<section data-p="arreglo"><h4>Arreglo</h4><p>Comprobar en el servidor que la fecha exista, sea futura y esté libre.</p></section>
+<div class="voto" data-js hidden><p></p><div class="barra"><button type="button" class="boton" data-v="1">Culpable</button><button type="button" class="boton" data-v="0">Inocente</button></div></div>
+<div class="acciones" data-js hidden><button type="button" class="boton fuerte copiar">Copiar pedido para arreglarla</button><label><input type="checkbox" class="simula"> ¿Y si arreglo esta?</label></div></article><article class="caso baja" data-g="baja" data-v="demostrada" data-a="1" data-abierto="1" data-grave="Baja" data-sello="Demostrada" data-pedido="Arregla solo esta falla de mi sitio (el código es mío): La sesión no vence y puede viajar sin cifrar.
+
+Está en servidor.js, línea 177: HttpOnly; Path=/`
+
+Está en servidor.js, línea 27: const sesiones = new Set()
+
+Qué pasa: La galleta no lleva Secure ni SameSite, y la sesión dura hasta que se apaga el programa.
+
+Arreglo propuesto: Agregar Secure y SameSite=Lax, y borrar las sesiones viejas.
+
+Cambia lo menos posible y muéstrame la diferencia.
+
+Después, en una copia local, prueba el uso normal y repite este ataque:
+curl -i http://localhost:3000/login -d &#34;usuario=admin&#38;password=admin123&#34;
+Antes respondía: Set-Cookie: session=…; HttpOnly; Path=/">
+<div class="cab"><div><p class="suave">Entrada y sesiones<span class="grave"> · Gravedad baja</span></p><h3>La sesión no vence y puede viajar sin cifrar</h3></div><span class="sello">Demostrada</span></div>
+<section data-p="acusacion"><h4>Acusación</h4><p>La galleta no lleva Secure ni SameSite, y la sesión dura hasta que se apaga el programa.</p><p class="lugar">servidor.js, línea 177</p><pre class="mal">HttpOnly; Path=/`</pre><p class="lugar">servidor.js, línea 27</p><pre class="mal">const sesiones = new Set()</pre></section>
+<section data-p="defensa"><h4>Defensa</h4><p>HttpOnly sí está, y algunos navegadores aplican SameSite=Lax por su cuenta. Secure importa cuando el sitio se publica.</p></section>
+<section data-p="prueba"><h4>Prueba</h4><p class="lugar">Se hizo esto:</p><pre>curl -i http://localhost:3000/login -d &#34;usuario=admin&#38;password=admin123&#34;</pre><p class="lugar">Respondió:</p><pre>Set-Cookie: session=…; HttpOnly; Path=/</pre></section>
+<section data-p="arreglo"><h4>Arreglo</h4><p>Agregar Secure y SameSite=Lax, y borrar las sesiones viejas.</p></section>
+<div class="voto" data-js hidden><p></p><div class="barra"><button type="button" class="boton" data-v="1">Culpable</button><button type="button" class="boton" data-v="0">Inocente</button></div></div>
+<div class="acciones" data-js hidden><button type="button" class="boton fuerte copiar">Copiar pedido para arreglarla</button><label><input type="checkbox" class="simula"> ¿Y si arreglo esta?</label></div></article><article class="caso baja" data-g="baja" data-v="demostrada" data-a="12" data-abierto="1" data-grave="Baja" data-sello="Demostrada" data-pedido="Arregla solo esta falla de mi sitio (el código es mío): Faltan las cabeceras de seguridad.
+
+Está en servidor.js, línea 121: res.writeHead(200, { &#39;Content-Type&#39;: &#39;text/html; charset=utf-8&#39; });
+
+Qué pasa: Sin CSP, una falla como la del panel hace más daño.
+
+Arreglo propuesto: Enviar CSP, nosniff y protección contra marcos.
+
+Cambia lo menos posible y muéstrame la diferencia.
+
+Después, en una copia local, prueba el uso normal y repite este ataque:
+curl -i http://localhost:3000/
+Antes respondía: Sin Content-Security-Policy">
+<div class="cab"><div><p class="suave">Configuración<span class="grave"> · Gravedad baja</span></p><h3>Faltan las cabeceras de seguridad</h3></div><span class="sello">Demostrada</span></div>
+<section data-p="acusacion"><h4>Acusación</h4><p>Sin CSP, una falla como la del panel hace más daño.</p><p class="lugar">servidor.js, línea 121</p><pre class="mal">res.writeHead(200, { &#39;Content-Type&#39;: &#39;text/html; charset=utf-8&#39; });</pre></section>
+<section data-p="defensa"><h4>Defensa</h4><p>Puede ponerlas un proxy al publicar el sitio; aquí no se ve ninguno.</p></section>
+<section data-p="prueba"><h4>Prueba</h4><p class="lugar">Se hizo esto:</p><pre>curl -i http://localhost:3000/</pre><p class="lugar">Respondió:</p><pre>Sin Content-Security-Policy</pre></section>
+<section data-p="arreglo"><h4>Arreglo</h4><p>Enviar CSP, nosniff y protección contra marcos.</p></section>
+<div class="voto" data-js hidden><p></p><div class="barra"><button type="button" class="boton" data-v="1">Culpable</button><button type="button" class="boton" data-v="0">Inocente</button></div></div>
+<div class="acciones" data-js hidden><button type="button" class="boton fuerte copiar">Copiar pedido para arreglarla</button><label><input type="checkbox" class="simula"> ¿Y si arreglo esta?</label></div></article><article class="caso baja" data-g="baja" data-v="probable" data-a="14" data-abierto="1" data-grave="Baja" data-sello="Probable" data-pedido="Arregla solo esta falla de mi sitio (el código es mío): Nadie se entera de los intentos de entrar.
+
+Está en servidor.js, línea 182: res.writeHead(302, { Location: &#39;/login?error=1&#39; });
+
+Qué pasa: Las entradas fallidas no quedan anotadas en ninguna parte.
+
+Arreglo propuesto: Anotar fecha, dirección y usuario de cada fallo, nunca la clave.
+
+Cambia lo menos posible y muéstrame la diferencia.
+
+Después dime cómo comprobar, en una copia local, que lo normal sigue andando y el ataque ya no entra.">
+<div class="cab"><div><p class="suave">Registros y avisos<span class="grave"> · Gravedad baja</span></p><h3>Nadie se entera de los intentos de entrar</h3></div><span class="sello">Probable</span></div>
+<section data-p="acusacion"><h4>Acusación</h4><p>Las entradas fallidas no quedan anotadas en ninguna parte.</p><p class="lugar">servidor.js, línea 182</p><pre class="mal">res.writeHead(302, { Location: &#39;/login?error=1&#39; });</pre></section>
+<section data-p="defensa"><h4>Defensa</h4><p>Se buscó cualquier registro: solo hay un mensaje al encender.</p></section>
+<section data-p="prueba"><h4>Prueba</h4><p>No se ejecutó. El camino se ve en el código.</p></section>
+<section data-p="arreglo"><h4>Arreglo</h4><p>Anotar fecha, dirección y usuario de cada fallo, nunca la clave.</p></section>
+<div class="voto" data-js hidden><p></p><div class="barra"><button type="button" class="boton" data-v="1">Culpable</button><button type="button" class="boton" data-v="0">Inocente</button></div></div>
+<div class="acciones" data-js hidden><button type="button" class="boton fuerte copiar">Copiar pedido para arreglarla</button><label><input type="checkbox" class="simula"> ¿Y si arreglo esta?</label></div></article><article class="caso libre" data-g="alta" data-v="demostrada" data-a="4" data-abierto="0" data-grave="Alta" data-sello="Cerrada" data-pedido="Arregla solo esta falla de mi sitio (el código es mío): Lo que escribe un cliente se ejecuta como código en el panel.
+
+Está en servidor.js, línea 197: &#60;td&#62;${t.cliente}&#60;/td&#62;
+
+Está en servidor.js, línea 195: &#60;td&#62;${t.fecha}&#60;/td&#62;
+
+Qué pasa: El texto de una reserva llega al panel sin limpiar. Quien reserva puede poner código que se ejecuta en el navegador del veterinario y actúa en su nombre.
+
+Arreglo propuesto: Convertir los signos especiales en texto al mostrar los cuatro campos, también la fecha y la hora.
+const escapa = t =&#62; String(t).replace(/[&#38;&#60;&#62;&#34;&#39;]/g, c =&#62; `&#38;#${c.charCodeAt(0)};`);
+
+Cambia lo menos posible y muéstrame la diferencia.
+
+Después, en una copia local, prueba el uso normal y repite este ataque:
+curl http://localhost:3000/reservar --data-urlencode &#34;cliente=&#60;img src=x onerror=alert(1)&#62;&#34; -d &#34;mascota=x&#38;fecha=2027-02-02&#38;hora=10:00&#34;
+y después se abre /admin con la sesión del administrador
+Antes respondía: &#60;td&#62;&#60;img src=x onerror=alert(1)&#62;&#60;/td&#62;">
+<div class="cab"><div><p class="suave">Código en el navegador<span class="grave"> · Gravedad alta</span></p><h3>Lo que escribe un cliente se ejecuta como código en el panel</h3></div><span class="sello">Cerrada</span></div>
+<section data-p="acusacion"><h4>Acusación</h4><p>El texto de una reserva llega al panel sin limpiar. Quien reserva puede poner código que se ejecuta en el navegador del veterinario y actúa en su nombre.</p><p class="lugar">servidor.js, línea 197</p><pre class="mal">&#60;td&#62;${t.cliente}&#60;/td&#62;</pre><p class="lugar">servidor.js, línea 195</p><pre class="mal">&#60;td&#62;${t.fecha}&#60;/td&#62;</pre></section>
+<section data-p="defensa"><h4>Defensa</h4><p>La galleta es HttpOnly, así que el código no puede copiarla, pero sí usar el panel mientras está abierto. No hay CSP que lo frene.</p></section>
+<section data-p="prueba"><h4>Prueba</h4><p class="lugar">Se hizo esto:</p><pre>curl http://localhost:3000/reservar --data-urlencode &#34;cliente=&#60;img src=x onerror=alert(1)&#62;&#34; -d &#34;mascota=x&#38;fecha=2027-02-02&#38;hora=10:00&#34;
+y después se abre /admin con la sesión del administrador</pre><p class="lugar">Respondió:</p><pre>&#60;td&#62;&#60;img src=x onerror=alert(1)&#62;&#60;/td&#62;</pre></section>
+<section data-p="arreglo"><h4>Arreglo</h4><p>Convertir los signos especiales en texto al mostrar los cuatro campos, también la fecha y la hora.</p><p class="lugar">Así quedaría:</p><pre class="bien">const escapa = t =&#62; String(t).replace(/[&#38;&#60;&#62;&#34;&#39;]/g, c =&#62; `&#38;#${c.charCodeAt(0)};`);</pre><p class="lugar">El mismo ataque, después del arreglo:</p><pre class="bien">&#60;td&#62;&#38;#60;img src=x onerror=alert(1)&#38;#62;&#60;/td&#62;
+La reserva normal de Ana se sigue viendo igual.</pre></section>
+<div class="voto" data-js hidden><p></p><div class="barra"><button type="button" class="boton" data-v="1">Culpable</button><button type="button" class="boton" data-v="0">Inocente</button></div></div>
+<div class="acciones" style="display:none"><button type="button" class="boton fuerte copiar">Copiar pedido para arreglarla</button></div></article><article class="caso libre" data-g="alta" data-v="demostrada" data-a="13" data-abierto="0" data-grave="Alta" data-sello="Cerrada" data-pedido="Arregla solo esta falla de mi sitio (el código es mío): Una sola visita con una galleta rara apaga el sitio.
+
+Está en servidor.js, línea 35: decodeURI(parts.join(&#39;=&#39;))
+
+Qué pasa: Un signo % suelto en una galleta produce un error que nadie atrapa, y el programa se cierra. Cualquiera puede hacerlo sin cuenta.
+
+Arreglo propuesto: Atrapar el error y tratar esa galleta como vacía.
+function leeGalleta(v) { try { return decodeURI(v); } catch { return &#39;&#39;; } }
+
+Cambia lo menos posible y muéstrame la diferencia.
+
+Después, en una copia local, prueba el uso normal y repite este ataque:
+curl http://localhost:3000/ -H &#34;Cookie: x=%&#34;
+Antes respondía: ECONNRESET: se cortó la conexión y el programa terminó">
+<div class="cab"><div><p class="suave">Caídas y errores<span class="grave"> · Gravedad alta</span></p><h3>Una sola visita con una galleta rara apaga el sitio</h3></div><span class="sello">Cerrada</span></div>
+<section data-p="acusacion"><h4>Acusación</h4><p>Un signo % suelto en una galleta produce un error que nadie atrapa, y el programa se cierra. Cualquiera puede hacerlo sin cuenta.</p><p class="lugar">servidor.js, línea 35</p><pre class="mal">decodeURI(parts.join(&#39;=&#39;))</pre></section>
+<section data-p="defensa"><h4>Defensa</h4><p>Se buscó un try/catch o un manejador general. No hay.</p></section>
+<section data-p="prueba"><h4>Prueba</h4><p class="lugar">Se hizo esto:</p><pre>curl http://localhost:3000/ -H &#34;Cookie: x=%&#34;</pre><p class="lugar">Respondió:</p><pre>ECONNRESET: se cortó la conexión y el programa terminó</pre></section>
+<section data-p="arreglo"><h4>Arreglo</h4><p>Atrapar el error y tratar esa galleta como vacía.</p><p class="lugar">Así quedaría:</p><pre class="bien">function leeGalleta(v) { try { return decodeURI(v); } catch { return &#39;&#39;; } }</pre><p class="lugar">El mismo ataque, después del arreglo:</p><pre class="bien">200, y el programa sigue encendido</pre></section>
+<div class="voto" data-js hidden><p></p><div class="barra"><button type="button" class="boton" data-v="1">Culpable</button><button type="button" class="boton" data-v="0">Inocente</button></div></div>
+<div class="acciones" style="display:none"><button type="button" class="boton fuerte copiar">Copiar pedido para arreglarla</button></div></article><article class="caso libre" data-g="critica" data-v="absuelta" data-a="3" data-abierto="0" data-grave="Crítica" data-sello="Absuelta" data-pedido="Arregla solo esta falla de mi sitio (el código es mío): Inyección SQL en la entrada.
+
+Está en servidor.js, línea 171: WHERE usuario = ? AND password = ?
+
+Qué pasa: El usuario y la clave llegan a una consulta: podrían cambiarla.
+
+Arreglo propuesto: undefined
+
+Cambia lo menos posible y muéstrame la diferencia.
+
+Después, en una copia local, prueba el uso normal y repite este ataque:
+curl -i http://localhost:3000/login --data-urlencode &#34;usuario=admin&#39; OR &#39;1&#39;=&#39;1&#34; --data-urlencode &#34;password=x&#39; OR &#39;1&#39;=&#39;1&#34;
+Antes respondía: 302, Location: /login?error=1">
+<div class="cab"><div><p class="suave">Inyección<span class="grave"> · Gravedad crítica</span></p><h3>Inyección SQL en la entrada</h3></div><span class="sello">Absuelta</span></div>
+<section data-p="acusacion"><h4>Acusación</h4><p>El usuario y la clave llegan a una consulta: podrían cambiarla.</p><p class="lugar">servidor.js, línea 171</p><pre class="mal">WHERE usuario = ? AND password = ?</pre></section>
+<section data-p="defensa"><h4>Defensa</h4><p>Los datos van aparte de la orden, con signos de pregunta. El ataque tampoco entró.</p></section>
+<section data-p="prueba"><h4>Prueba</h4><p class="lugar">Se hizo esto:</p><pre>curl -i http://localhost:3000/login --data-urlencode &#34;usuario=admin&#39; OR &#39;1&#39;=&#39;1&#34; --data-urlencode &#34;password=x&#39; OR &#39;1&#39;=&#39;1&#34;</pre><p class="lugar">Respondió:</p><pre>302, Location: /login?error=1</pre></section>
+
+<div class="voto" data-js hidden><p></p><div class="barra"><button type="button" class="boton" data-v="1">Culpable</button><button type="button" class="boton" data-v="0">Inocente</button></div></div>
+<div class="acciones" style="display:none"><button type="button" class="boton fuerte copiar">Copiar pedido para arreglarla</button></div></article></div></div>
+<h2>El interrogatorio</h2><details><summary>Ver las 27 preguntas y sus respuestas</summary><table><tr><th>Pregunta</th><th>Respuesta</th><th>Por qué</th></tr><tr><td>¿Algo frena a quien prueba muchas claves o códigos seguidos?</td><td class="falta">No</td><td>Se pueden probar claves sin límite</td></tr><tr><td>¿La entrada, el registro y la recuperación responden igual si la cuenta existe o no?</td><td class="ok">Sí</td><td>servidor.js, línea 182</td></tr><tr><td>¿Las contraseñas se guardan con un hash lento y con sal?</td><td class="falta">No</td><td>Las contraseñas se guardan a la vista</td></tr><tr><td>¿Se evita crear cuentas de fábrica con una clave conocida?</td><td class="falta">No</td><td>La clave del panel es la que viene de fábrica</td></tr><tr><td>¿La sesión vence, muere al salir y su galleta o ficha viaja protegida?</td><td class="falta">No</td><td>La sesión no vence y puede viajar sin cifrar</td></tr><tr><td>¿Cada ruta que lee, cambia o borra algo comprueba que sea de quien lo pide?</td><td class="">No aplica</td><td>Hay un solo administrador y los clientes no tienen cuenta</td></tr><tr><td>¿Al crear o editar se aceptan solo los campos permitidos?</td><td class="ok">Sí</td><td>servidor.js, línea 128</td></tr><tr><td>¿Las funciones de administración comprueban el permiso en el servidor?</td><td class="ok">Sí</td><td>servidor.js, línea 187</td></tr><tr><td>¿Los datos van siempre aparte de las consultas, órdenes y plantillas?</td><td class="ok">Sí</td><td>servidor.js, línea 171</td></tr><tr><td>¿El texto ajeno se escapa en cada lugar donde se muestra, también en el panel?</td><td class="ok">Arreglado</td><td>Lo que escribe un cliente se ejecuta como código en el panel</td></tr><tr><td>¿Otro sitio no puede disparar acciones ni leer datos en nombre de alguien?</td><td class="falta">No</td><td>La sesión no vence y puede viajar sin cifrar</td></tr><tr><td>¿Las claves y el secreto de las sesiones están fuera del código y del navegador, y son largos y al azar?</td><td class="falta">No</td><td>La clave del panel es la que viene de fábrica</td></tr><tr><td>¿Cada respuesta entrega solo los datos necesarios, y solo a quien corresponde?</td><td class="ok">Sí</td><td>servidor.js, línea 187</td></tr><tr><td>¿Los errores esconden los detalles internos?</td><td class="ok">Sí</td><td>servidor.js, línea 243</td></tr><tr><td>¿Los archivos subidos o pedidos por nombre tienen tipo, tamaño y carpeta controlados?</td><td class="">No aplica</td><td>No se suben ni se descargan archivos</td></tr><tr><td>¿El servidor controla a qué direcciones visita y comprueba la firma de los webhooks?</td><td class="">No aplica</td><td>El servidor no visita direcciones ni recibe webhooks</td></tr><tr><td>¿El servidor rechaza valores tramposos: precios cambiados, cantidades negativas, fechas pasadas, repetidos?</td><td class="falta">No</td><td>Se puede reservar en 1999 a las 99:99</td></tr><tr><td>¿Las dependencias tienen versión fija y se comprobó que no tengan fallas conocidas?</td><td class="">No aplica</td><td>No usa paquetes externos</td></tr><tr><td>¿El modo de depuración y las rutas de prueba están apagados?</td><td class="">No aplica</td><td>No tiene rutas de prueba ni modo de depuración</td></tr><tr><td>¿La base de datos y los depósitos de archivos están cerrados al público por sus propias reglas?</td><td class="falta">No se sabe</td><td>No se vio dónde se publica ni quién puede leer el archivo de la base</td></tr><tr><td>¿El sitio envía las cabeceras de seguridad?</td><td class="falta">No</td><td>Faltan las cabeceras de seguridad</td></tr><tr><td>¿Un pedido mal formado (campo ausente, JSON roto, % suelto en una galleta o dirección) deja el sitio en pie?</td><td class="falta">No</td><td>Un formulario de entrada vacío también lo apaga</td></tr><tr><td>¿Hay tope para el tamaño de los pedidos, los textos y las listas?</td><td class="falta">No</td><td>Acepta pedidos de cualquier tamaño</td></tr><tr><td>¿Las expresiones regulares y los trabajos caros no se pueden usar para trabar el sitio?</td><td class="">No aplica</td><td>No tiene expresiones regulares ni trabajos caros</td></tr><tr><td>¿Quedan anotadas las entradas fallidas y los cambios importantes, sin contraseñas?</td><td class="falta">No</td><td>Nadie se entera de los intentos de entrar</td></tr><tr><td>¿Lo que ordena o responde la IA pasa por los mismos permisos y límites que lo demás?</td><td class="">No aplica</td><td>No usa IA</td></tr><tr><td>¿Todas las versiones y métodos de la API, y las conexiones en vivo, piden los mismos permisos?</td><td class="">No aplica</td><td>No tiene API ni conexiones en vivo</td></tr></table></details>
+<h2>Límites de este juicio</h2><ul><li>El código del panel se comprobó en la página que entrega el servidor; no se abrió en un navegador</li><li>Dos fallas se arreglaron en la copia para mostrar cómo se cierra un caso</li><li>Lo hizo una IA y puede equivocarse. Para un sitio con pagos o datos delicados, consulta también a un profesional.</li><li>La nota sale de la falla abierta más grave: F crítica, D alta, C media, B baja, A ninguna encontrada.</li><li>Esta acta explica cómo atacar el sitio: no la publiques.</li></ul>
+</main><script>// Solo mueve lo que ya está escrito en la página: no pone HTML nuevo con datos del juicio.
+(() => {
+  const $ = (s, d = document) => d.querySelector(s), $$ = (s, d = document) => [...d.querySelectorAll(s)];
+  const casos = $$('.caso'), lista = $('#lista'), nota = $('.nota'), ORDEN = ['critica', 'alta', 'media', 'baja'], LETRA = { critica: 'F', alta: 'D', media: 'C', baja: 'B' };
+  const pon = (tag, texto, clase) => { const x = document.createElement(tag); x.textContent = texto; if (clase) x.className = clase; return x; };
+  const abierto = c => c.dataset.abierto === '1';
+  let actual = null, ambito = '', jurado = false; const votos = new Map(), hechas = new Set();
+  $$('[data-js]').forEach(x => { x.hidden = false; });
+
+  const acerto = c => votos.get(c) === (c.dataset.v !== 'absuelta');
+  const color = c => jurado && !votos.has(c) ? 'nada' : abierto(c) && !hechas.has(c) ? c.dataset.g : 'libre';
+  const boton = new Map(casos.map((c, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.append(pon('small', ''), pon('span', $('h3', c).textContent));
+    b.onclick = () => { abre(c); if (innerWidth <= 900) c.scrollIntoView({ block: 'start' }); }; lista.append(b); return [c, b];
+  }));
+
+  casos.forEach((c, i) => {
+    c.dataset.i = i; const partes = $$('section', c), barra = pon('div', '', 'pasos'); barra.setAttribute('role', 'tablist'); c.classList.add('con-pasos');
+    partes.forEach((p, k) => {
+      const b = pon('button', $('h4', p).textContent); b.type = 'button'; b.id = `p${i}-${k}`; p.id = `s${i}-${k}`;
+      b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', p.id); p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id);
+      b.onclick = () => paso(c, k);
+      b.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const n = [...barra.children].filter(x => !x.hidden), s = n[(n.indexOf(b) + d + n.length) % n.length]; s.click(); s.focus(); } };
+      barra.append(b);
+    });
+    partes[0].before(barra); paso(c, 0);
+    $('.copiar', c).onclick = async e => {
+      const t = c.dataset.pedido, b = e.currentTarget, antes = b.textContent; let bien = true;
+      try { await navigator.clipboard.writeText(t); } catch { const a = pon('textarea', ''); a.value = t; document.body.append(a); a.select(); bien = document.execCommand('copy'); a.remove(); }
+      b.textContent = bien ? 'Copiado: pégalo en tu IA' : 'No se pudo copiar'; setTimeout(() => { b.textContent = antes; }, 2500);
+    };
+    const s = $('.simula', c); if (s) s.onchange = () => { s.checked ? hechas.add(c) : hechas.delete(c); pinta(); };
+    $$('.voto button', c).forEach(b => { b.onclick = () => { votos.set(c, b.dataset.v === '1'); c.classList.add('golpe'); pinta(); }; });
+  });
+
+  function paso(c, k) { $$('section', c).forEach((p, i) => { p.hidden = i !== k; }); $$('.pasos button', c).forEach((b, i) => { b.setAttribute('aria-selected', i === k); b.tabIndex = i === k ? 0 : -1; }); }
+  function abre(c) { actual = c; casos.forEach(x => { x.hidden = x !== c; }); boton.forEach((b, x) => b.setAttribute('aria-current', x === c)); }
+
+  function pinta() {
+    const q = $('#busca').value.trim().toLowerCase(), f = $('#filtro').value;
+    const ven = casos.filter(c => (!ambito || c.dataset.a === ambito) && (!q || c.textContent.toLowerCase().includes(q)) && (jurado || !f || (f === 'libre' ? !abierto(c) : abierto(c) && c.dataset.g === f)));
+    boton.forEach((b, c) => {
+      b.hidden = !ven.includes(c); b.className = `${color(c)}${hechas.has(c) ? ' hecha' : ''}`;
+      b.firstChild.textContent = jurado && !votos.has(c) ? 'Falta tu voto' : `${c.dataset.grave} · ${c.dataset.sello}`;
+    });
+    casos.forEach(c => {
+      const tapado = jurado && !votos.has(c), v = $('.voto', c); c.classList.remove(...ORDEN, 'libre', 'nada'); c.classList.add(color(c));
+      $('.sello', c).hidden = $('.grave', c).hidden = $('.acciones', c).hidden = tapado; v.hidden = !jurado; $$('button', v).forEach(b => { b.hidden = !tapado; });
+      $$('.pasos button', c).forEach((b, k) => { b.hidden = tapado && $$('section', c)[k].dataset.p === 'arreglo'; });
+      if (tapado && $('section[data-p=arreglo]:not([hidden])', c)) paso(c, 0);
+      $('p', v).textContent = tapado ? 'Lee la acusación, la defensa y la prueba. ¿Es culpable?' : acerto(c) ? 'Coincidiste con el veredicto.' : 'El veredicto fue otro. Mira la defensa y la prueba.';
+    });
+    const quedan = casos.filter(c => abierto(c) && !hechas.has(c)), peor = ORDEN.find(g => quedan.some(c => c.dataset.g === g)), l = peor ? LETRA[peor] : 'A', oculta = jurado && votos.size < casos.length;
+    nota.textContent = oculta ? '?' : l; nota.className = `nota ${oculta ? 'X' : l}`; nota.setAttribute('aria-label', oculta ? 'Nota tapada' : `Nota ${l}`);
+    $('#aviso').textContent = jurado ? `Llevas ${votos.size} de ${casos.length} votos. Coincidiste en ${casos.filter(c => votos.has(c) && acerto(c)).length}.` : hechas.size ? `Simulación: con ${hechas.size === 1 ? 'ese arreglo' : `esos ${hechas.size} arreglos`} la nota sería ${l}. Para cerrarlas de verdad hay que repetir el ataque.` : `${ven.length} de ${casos.length} casos a la vista.`;
+    $$('#mapa>*').forEach(b => { if (b.dataset.a) b.setAttribute('aria-pressed', b.dataset.a === ambito); b.dataset.c ??= b.className; b.className = jurado ? 'nada' : b.dataset.c; $('b', b).hidden = jurado; });
+    $('#filtro').disabled = jurado; $('#jurado').textContent = jurado ? 'Salir del jurado' : 'Jugar de jurado'; $('#limpia').hidden = !(ambito || q || f && !jurado);
+    if (!ven.includes(actual)) ven.length ? abre(ven[0]) : casos.forEach(c => { c.hidden = true; }); else abre(actual);
+    $('#vacio').hidden = ven.length > 0;
+  }
+  $('#busca').oninput = $('#filtro').onchange = pinta;
+  $$('#mapa button').forEach(b => { b.onclick = () => { ambito = ambito === b.dataset.a ? '' : b.dataset.a; pinta(); $('.sala').scrollIntoView({ block: 'nearest' }); }; });
+  $('#limpia').onclick = () => { ambito = ''; $('#busca').value = $('#filtro').value = ''; pinta(); };
+  $('#jurado').onclick = () => { jurado = !jurado; votos.clear(); hechas.clear(); ambito = ''; $('#busca').value = $('#filtro').value = ''; $$('.simula').forEach(s => { s.checked = false; }); casos.forEach(c => c.classList.remove('golpe')); actual = null; casos.forEach(c => paso(c, 0));
+    // Por orden alfabético: el orden normal deja las absueltas al final y delata la respuesta.
+    casos.sort((a, b) => jurado ? $('h3', a).textContent.localeCompare($('h3', b).textContent) : a.dataset.i - b.dataset.i); lista.append(...casos.map(c => boton.get(c))); pinta(); };
+  pinta();
+})();
+</script></body></html>

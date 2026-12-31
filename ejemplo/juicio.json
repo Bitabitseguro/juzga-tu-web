@@ -1,0 +1,444 @@
+{
+ "sitio": "Veterinaria San Roque (práctica)",
+ "fecha": "2026-12-30",
+ "alcance": "Un archivo de 248 líneas hecho con IA. Los ataques se ejecutaron en una copia local con datos inventados.",
+ "casos": [
+  {
+   "titulo": "La clave del panel es la que viene de fábrica",
+   "ambito": 1,
+   "gravedad": "critica",
+   "veredicto": "demostrada",
+   "lugares": [
+    {
+     "archivo": "servidor.js",
+     "linea": 24,
+     "cita": ".run('admin', 'admin123')"
+    }
+   ],
+   "acusacion": "El programa crea al administrador con la clave admin123, una de las primeras que prueba cualquiera. Con ella se ve la agenda completa de clientes.",
+   "defensa": "Se buscó algo que obligue a cambiarla la primera vez. No existe.",
+   "prueba": {
+    "orden": "curl -i http://localhost:3000/login -d \"usuario=admin&password=admin123\"",
+    "respuesta": "302, Location: /admin"
+   },
+   "arreglo": "Pedir la clave al instalar y no arrancar si falta.",
+   "codigo": "const clave = process.env.CLAVE_ADMIN;\nif (!clave) throw new Error('Falta CLAVE_ADMIN');"
+  },
+  {
+   "titulo": "Lo que escribe un cliente se ejecuta como código en el panel",
+   "ambito": 4,
+   "gravedad": "alta",
+   "veredicto": "demostrada",
+   "lugares": [
+    {
+     "archivo": "servidor.js",
+     "linea": 197,
+     "cita": "<td>${t.cliente}</td>"
+    },
+    {
+     "archivo": "servidor.js",
+     "linea": 195,
+     "cita": "<td>${t.fecha}</td>"
+    }
+   ],
+   "acusacion": "El texto de una reserva llega al panel sin limpiar. Quien reserva puede poner código que se ejecuta en el navegador del veterinario y actúa en su nombre.",
+   "defensa": "La galleta es HttpOnly, así que el código no puede copiarla, pero sí usar el panel mientras está abierto. No hay CSP que lo frene.",
+   "prueba": {
+    "orden": "curl http://localhost:3000/reservar --data-urlencode \"cliente=<img src=x onerror=alert(1)>\" -d \"mascota=x&fecha=2027-02-02&hora=10:00\"\ny después se abre /admin con la sesión del administrador",
+    "respuesta": "<td><img src=x onerror=alert(1)></td>"
+   },
+   "arreglo": "Convertir los signos especiales en texto al mostrar los cuatro campos, también la fecha y la hora.",
+   "codigo": "const escapa = t => String(t).replace(/[&<>\"']/g, c => `&#${c.charCodeAt(0)};`);",
+   "cerrada": true,
+   "cierre": "<td>&#60;img src=x onerror=alert(1)&#62;</td>\nLa reserva normal de Ana se sigue viendo igual."
+  },
+  {
+   "titulo": "Una sola visita con una galleta rara apaga el sitio",
+   "ambito": 13,
+   "gravedad": "alta",
+   "veredicto": "demostrada",
+   "lugares": [
+    {
+     "archivo": "servidor.js",
+     "linea": 35,
+     "cita": "decodeURI(parts.join('='))"
+    }
+   ],
+   "acusacion": "Un signo % suelto en una galleta produce un error que nadie atrapa, y el programa se cierra. Cualquiera puede hacerlo sin cuenta.",
+   "defensa": "Se buscó un try/catch o un manejador general. No hay.",
+   "prueba": {
+    "orden": "curl http://localhost:3000/ -H \"Cookie: x=%\"",
+    "respuesta": "ECONNRESET: se cortó la conexión y el programa terminó"
+   },
+   "arreglo": "Atrapar el error y tratar esa galleta como vacía.",
+   "codigo": "function leeGalleta(v) { try { return decodeURI(v); } catch { return ''; } }",
+   "cerrada": true,
+   "cierre": "200, y el programa sigue encendido"
+  },
+  {
+   "titulo": "Un formulario de entrada vacío también lo apaga",
+   "ambito": 13,
+   "gravedad": "alta",
+   "veredicto": "demostrada",
+   "lugares": [
+    {
+     "archivo": "servidor.js",
+     "linea": 171,
+     "cita": ".get(data.usuario, data.password)"
+    }
+   ],
+   "acusacion": "Si el pedido llega sin usuario ni clave, la base de datos recibe un dato que no acepta, salta un error y el programa se cierra.",
+   "defensa": "La página pide los dos campos, pero eso solo vale en el navegador: un pedido directo se lo salta.",
+   "prueba": {
+    "orden": "curl http://localhost:3000/login -d \"x=1\"",
+    "respuesta": "ECONNRESET: se cortó la conexión y el programa terminó"
+   },
+   "arreglo": "Comprobar los dos campos antes de consultar y atrapar los errores de cada pedido.",
+   "codigo": "if (typeof data.usuario !== 'string' || typeof data.password !== 'string') return responde400(res);"
+  },
+  {
+   "titulo": "Las contraseñas se guardan a la vista",
+   "ambito": 1,
+   "gravedad": "alta",
+   "veredicto": "demostrada",
+   "lugares": [
+    {
+     "archivo": "servidor.js",
+     "linea": 11,
+     "cita": "password TEXT"
+    },
+    {
+     "archivo": "servidor.js",
+     "linea": 171,
+     "cita": "WHERE usuario = ? AND password = ?"
+    }
+   ],
+   "acusacion": "Quien consiga una copia de la base lee la contraseña tal cual, y puede probarla en otros sitios.",
+   "defensa": "Hace falta llegar al archivo primero, pero una copia de seguridad perdida alcanza.",
+   "prueba": {
+    "orden": "SELECT usuario, password FROM usuarios",
+    "respuesta": "{\"usuario\":\"admin\",\"password\":\"admin123\"}"
+   },
+   "arreglo": "Guardar un hash con scrypt, que ya viene en Node, y comparar contra él.",
+   "codigo": "const sal = crypto.randomBytes(16);\nconst hash = crypto.scryptSync(clave, sal, 64);"
+  },
+  {
+   "titulo": "Se pueden probar claves sin límite",
+   "ambito": 1,
+   "gravedad": "media",
+   "veredicto": "demostrada",
+   "lugares": [
+    {
+     "archivo": "servidor.js",
+     "linea": 169,
+     "cita": "url.pathname === '/login' && method === 'POST'"
+    }
+   ],
+   "acusacion": "Un programa puede probar miles de claves hasta acertar.",
+   "defensa": "Se buscó un contador, una espera o un proxy que lo haga. No hay.",
+   "prueba": {
+    "orden": "20 entradas con claves malas y después una con la buena",
+    "respuesta": "20 rechazadas, y la siguiente entró: Location: /admin"
+   },
+   "arreglo": "Contar los errores por cuenta y por dirección, y hacer esperar."
+  },
+  {
+   "titulo": "Acepta pedidos de cualquier tamaño",
+   "ambito": 13,
+   "gravedad": "media",
+   "veredicto": "demostrada",
+   "lugares": [
+    {
+     "archivo": "servidor.js",
+     "linea": 44,
+     "cita": "body += chunk.toString();"
+    }
+   ],
+   "acusacion": "El programa guarda en memoria todo lo que le manden. Con pedidos enormes puede quedarse sin memoria.",
+   "defensa": "No hay tope. Solo se probó con 5 MB, que aceptó; no se llegó a tumbarlo así.",
+   "prueba": {
+    "orden": "una reserva con un nombre de 5 MB",
+    "respuesta": "302, Location: /?exito=1"
+   },
+   "arreglo": "Cortar el pedido al pasar de un tope, por ejemplo 10 KB.",
+   "codigo": "if (body.length > 10_000) return req.destroy();"
+  },
+  {
+   "titulo": "Se puede reservar en 1999 a las 99:99",
+   "ambito": 10,
+   "gravedad": "media",
+   "veredicto": "demostrada",
+   "lugares": [
+    {
+     "archivo": "servidor.js",
+     "linea": 127,
+     "cita": "if (data.cliente && data.mascota && data.fecha && data.hora)"
+    }
+   ],
+   "acusacion": "El servidor solo mira que los campos no estén vacíos. Alguien puede llenar la agenda de turnos imposibles o repetidos.",
+   "defensa": "El calendario de la página limita el formato, pero un pedido directo se lo salta.",
+   "prueba": {
+    "orden": "curl -i http://localhost:3000/reservar -d \"cliente=Ayer&mascota=x&fecha=1999-01-01&hora=99:99\"",
+    "respuesta": "302, Location: /?exito=1"
+   },
+   "arreglo": "Comprobar en el servidor que la fecha exista, sea futura y esté libre."
+  },
+  {
+   "titulo": "La sesión no vence y puede viajar sin cifrar",
+   "ambito": 1,
+   "gravedad": "baja",
+   "veredicto": "demostrada",
+   "lugares": [
+    {
+     "archivo": "servidor.js",
+     "linea": 177,
+     "cita": "HttpOnly; Path=/`"
+    },
+    {
+     "archivo": "servidor.js",
+     "linea": 27,
+     "cita": "const sesiones = new Set()"
+    }
+   ],
+   "acusacion": "La galleta no lleva Secure ni SameSite, y la sesión dura hasta que se apaga el programa.",
+   "defensa": "HttpOnly sí está, y algunos navegadores aplican SameSite=Lax por su cuenta. Secure importa cuando el sitio se publica.",
+   "prueba": {
+    "orden": "curl -i http://localhost:3000/login -d \"usuario=admin&password=admin123\"",
+    "respuesta": "Set-Cookie: session=…; HttpOnly; Path=/"
+   },
+   "arreglo": "Agregar Secure y SameSite=Lax, y borrar las sesiones viejas."
+  },
+  {
+   "titulo": "Faltan las cabeceras de seguridad",
+   "ambito": 12,
+   "gravedad": "baja",
+   "veredicto": "demostrada",
+   "lugares": [
+    {
+     "archivo": "servidor.js",
+     "linea": 121,
+     "cita": "res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });"
+    }
+   ],
+   "acusacion": "Sin CSP, una falla como la del panel hace más daño.",
+   "defensa": "Puede ponerlas un proxy al publicar el sitio; aquí no se ve ninguno.",
+   "prueba": {
+    "orden": "curl -i http://localhost:3000/",
+    "respuesta": "Sin Content-Security-Policy"
+   },
+   "arreglo": "Enviar CSP, nosniff y protección contra marcos."
+  },
+  {
+   "titulo": "Nadie se entera de los intentos de entrar",
+   "ambito": 14,
+   "gravedad": "baja",
+   "veredicto": "probable",
+   "lugares": [
+    {
+     "archivo": "servidor.js",
+     "linea": 182,
+     "cita": "res.writeHead(302, { Location: '/login?error=1' });"
+    }
+   ],
+   "acusacion": "Las entradas fallidas no quedan anotadas en ninguna parte.",
+   "defensa": "Se buscó cualquier registro: solo hay un mensaje al encender.",
+   "arreglo": "Anotar fecha, dirección y usuario de cada fallo, nunca la clave."
+  },
+  {
+   "titulo": "Inyección SQL en la entrada",
+   "ambito": 3,
+   "gravedad": "critica",
+   "veredicto": "absuelta",
+   "lugares": [
+    {
+     "archivo": "servidor.js",
+     "linea": 171,
+     "cita": "WHERE usuario = ? AND password = ?"
+    }
+   ],
+   "acusacion": "El usuario y la clave llegan a una consulta: podrían cambiarla.",
+   "defensa": "Los datos van aparte de la orden, con signos de pregunta. El ataque tampoco entró.",
+   "prueba": {
+    "orden": "curl -i http://localhost:3000/login --data-urlencode \"usuario=admin' OR '1'='1\" --data-urlencode \"password=x' OR '1'='1\"",
+    "respuesta": "302, Location: /login?error=1"
+   }
+  }
+ ],
+ "respuestas": [
+  {
+   "id": "1a",
+   "respuesta": "no",
+   "caso": 6
+  },
+  {
+   "id": "1b",
+   "respuesta": "si",
+   "lugares": [
+    {
+     "archivo": "servidor.js",
+     "linea": 182,
+     "cita": "Location: '/login?error=1'"
+    }
+   ]
+  },
+  {
+   "id": "1c",
+   "respuesta": "no",
+   "caso": 5
+  },
+  {
+   "id": "1d",
+   "respuesta": "no",
+   "caso": 1
+  },
+  {
+   "id": "1e",
+   "respuesta": "no",
+   "caso": 9
+  },
+  {
+   "id": "2a",
+   "respuesta": "no aplica",
+   "nota": "Hay un solo administrador y los clientes no tienen cuenta"
+  },
+  {
+   "id": "2b",
+   "respuesta": "si",
+   "lugares": [
+    {
+     "archivo": "servidor.js",
+     "linea": 128,
+     "cita": "INSERT INTO turnos (cliente, mascota, fecha, hora) VALUES (?, ?, ?, ?)"
+    }
+   ]
+  },
+  {
+   "id": "2c",
+   "respuesta": "si",
+   "lugares": [
+    {
+     "archivo": "servidor.js",
+     "linea": 187,
+     "cita": "if (!esAdmin) {"
+    }
+   ]
+  },
+  {
+   "id": "3a",
+   "respuesta": "si",
+   "lugares": [
+    {
+     "archivo": "servidor.js",
+     "linea": 171,
+     "cita": "WHERE usuario = ? AND password = ?"
+    }
+   ]
+  },
+  {
+   "id": "4a",
+   "respuesta": "no",
+   "caso": 2
+  },
+  {
+   "id": "5a",
+   "respuesta": "no",
+   "caso": 9
+  },
+  {
+   "id": "6a",
+   "respuesta": "no",
+   "caso": 1
+  },
+  {
+   "id": "7a",
+   "respuesta": "si",
+   "lugares": [
+    {
+     "archivo": "servidor.js",
+     "linea": 187,
+     "cita": "if (!esAdmin) {"
+    }
+   ]
+  },
+  {
+   "id": "7b",
+   "respuesta": "si",
+   "lugares": [
+    {
+     "archivo": "servidor.js",
+     "linea": 243,
+     "cita": "res.end('Página no encontrada');"
+    }
+   ]
+  },
+  {
+   "id": "8a",
+   "respuesta": "no aplica",
+   "nota": "No se suben ni se descargan archivos"
+  },
+  {
+   "id": "9a",
+   "respuesta": "no aplica",
+   "nota": "El servidor no visita direcciones ni recibe webhooks"
+  },
+  {
+   "id": "10a",
+   "respuesta": "no",
+   "caso": 8
+  },
+  {
+   "id": "11a",
+   "respuesta": "no aplica",
+   "nota": "No usa paquetes externos"
+  },
+  {
+   "id": "12a",
+   "respuesta": "no aplica",
+   "nota": "No tiene rutas de prueba ni modo de depuración"
+  },
+  {
+   "id": "12b",
+   "respuesta": "no se sabe",
+   "nota": "No se vio dónde se publica ni quién puede leer el archivo de la base"
+  },
+  {
+   "id": "12c",
+   "respuesta": "no",
+   "caso": 10
+  },
+  {
+   "id": "13a",
+   "respuesta": "no",
+   "caso": 4
+  },
+  {
+   "id": "13b",
+   "respuesta": "no",
+   "caso": 7
+  },
+  {
+   "id": "13c",
+   "respuesta": "no aplica",
+   "nota": "No tiene expresiones regulares ni trabajos caros"
+  },
+  {
+   "id": "14a",
+   "respuesta": "no",
+   "caso": 11
+  },
+  {
+   "id": "15a",
+   "respuesta": "no aplica",
+   "nota": "No usa IA"
+  },
+  {
+   "id": "16a",
+   "respuesta": "no aplica",
+   "nota": "No tiene API ni conexiones en vivo"
+  }
+ ],
+ "limites": [
+  "El código del panel se comprobó en la página que entrega el servidor; no se abrió en un navegador",
+  "Dos fallas se arreglaron en la copia para mostrar cómo se cierra un caso"
+ ]
+}
